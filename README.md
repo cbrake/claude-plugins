@@ -19,7 +19,7 @@ cycle.
 1. Add this marketplace to Claude Code:
 
 ```bash
-/plugin marketplace add tmpdir-org/tmpdir-claude-code-marketplace
+/plugin marketplace add cbrake/claude-plugins
 ```
 
 2. Install the plugin:
@@ -97,4 +97,4 @@ MIT
 - [@jsnapoli1](https://github.com/jsnapoli1)
 
 If you use this, please star the repo and
-[let us know](https://github.com/tmpdir-org/tmpdir-claude-code-marketplace/discussions).
+[let us know](https://github.com/cbrake/claude-plugins/discussions).
