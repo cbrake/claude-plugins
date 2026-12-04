@@ -7,7 +7,7 @@ The goal is to embed AI in a normal development workflow, not create new
 AI-specific workflows that humans would not use (such as spec-driven
 development).
 
-![Doc-Driven Development Workflow](doc-driven-workflow.png)
+![Doc-Driven Development Workflow](doc-driven-workflow.svg)
 
 ## 💡 Philosophy
 
