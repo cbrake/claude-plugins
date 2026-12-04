@@ -1,5 +1,11 @@
-Automate the release process by updating the changelog, manifest files, and
-creating a git tag.
+---
+name: release
+description: Prepare a release - convert the CHANGELOG [Unreleased] section to a version and update manifest versions. Does not commit or tag.
+argument-hint: "[version]"
+disable-model-invocation: true
+---
+
+Automate the release process by updating the changelog and manifest files.
 
 Steps:
 
@@ -12,8 +18,8 @@ Steps:
    - Any `## [Unreleased]` section that needs to be converted
 
 3. Determine the release version:
-   - If "$ARGUMENTS" are provided, use that as the version number (e.g.,
-     `/release 2.0.0`)
+   - If arguments are provided ("$ARGUMENTS"), use that as the version number
+     (e.g., `/release 2.0.0`)
    - If an `## [Unreleased]` section exists, calculate the next version by
      incrementing the patch version (e.g., 1.0.6 → 1.0.7)
    - If no `## [Unreleased]` section exists, use the latest version found in the

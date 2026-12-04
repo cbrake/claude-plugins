@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Changed
+
+- **Commands are now skills** - The slash commands work as before. Claude can
+  also apply `/update-docs` and `/execute` on its own when they fit the task.
+- **Consistent `/cycle` and `/review`** - `/cycle` now follows the same steps
+  as the individual commands, so improvements to one apply to both.
+
 ## [1.1.2] - 2026-01-30
 
 ### Added

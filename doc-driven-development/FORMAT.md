@@ -50,19 +50,27 @@ This document defines the formatting patterns used in this repository.
 - Wrap prose at approximately 80 characters for readability.
 - Do not wrap within code blocks, URLs, or table rows.
 
-## Command Files (`commands/*.md`)
+## Skill Files (`skills/<name>/SKILL.md`)
+
+### Frontmatter
+
+- Include `name` (matches the directory) and a one-line `description`.
+- Add `argument-hint` when the skill takes arguments.
+- Add `disable-model-invocation: true` to skills with side effects.
 
 ### Structure
 
-- Start with a brief description (1-2 sentences) of what the command does.
+- Start with a brief description (1-2 sentences) of what the skill does.
 - Use numbered steps for sequential operations.
 - Use headings (`##`) for major sections.
 - Use subheadings (`###`) for subsections or agents.
 
 ### Naming
 
-- File name becomes the command name (e.g., `plan.md` becomes `/plan`).
-- Use lowercase with hyphens for multi-word commands (e.g., `update-docs.md`).
+- Directory name becomes the command name (e.g., `skills/plan/` becomes
+  `/plan`).
+- Use lowercase with hyphens for multi-word names (e.g., `update-docs`).
+- Put shared content in `references/` rather than copying it between skills.
 
 ## Plan Files (`plans/*.md`)
 

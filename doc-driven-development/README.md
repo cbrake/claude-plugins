@@ -23,6 +23,9 @@ The byproduct of this workflow is that your documentation:
 
 ## ⚡ Commands
 
+Each command is a skill. Most run only when you invoke them. Claude may also
+use `/update-docs` and `/execute` on its own when they fit the task.
+
 ### 📋 `/plan <description>`
 
 Creates a plan file in the `plans/` directory with the current date and your

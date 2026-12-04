@@ -58,15 +58,18 @@ This repository follows the standard Claude Code plugin structure:
 plugin-name/
 ├── .claude-plugin/
 │   └── plugin.json          # Plugin metadata
+├── skills/
+│   └── skill-name/
+│       └── SKILL.md         # Skill definition (becomes /skill-name)
 └── commands/
-    └── command-name.md      # Command definitions
+    └── command-name.md      # Simple single-prompt commands
 ```
 
 ### 💡 Key Concepts
 
-1. **Command definitions are markdown files** - Each `.md` file in `commands/`
-   becomes a slash command
-2. **Commands are prompts** - The markdown content is given to Claude Code when
+1. **Skills are the main building block** - Each `skills/<name>/SKILL.md`
+   becomes a slash command and can carry supporting reference files
+2. **Skills are prompts** - The markdown content is given to Claude Code when
    invoked
 3. **Plugin metadata** - The `plugin.json` defines the plugin's identity
 
@@ -78,7 +81,7 @@ To add a new plugin to this repository:
 
 1. Create a new directory with your plugin structure
 2. Add plugin metadata in `.claude-plugin/plugin.json`
-3. Define commands in the `commands/` directory
+3. Define skills in the `skills/` directory
 4. Update `.claude-plugin/marketplace.json` to include your plugin
 5. Submit a pull request
 

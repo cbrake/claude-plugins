@@ -1,3 +1,9 @@
+---
+name: tag
+description: Create and push a git tag for the latest CHANGELOG version from main/master.
+disable-model-invocation: true
+---
+
 Automate the creation of git tags for releases.
 
 Steps:

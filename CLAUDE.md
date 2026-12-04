@@ -20,30 +20,44 @@ doc-driven-development/
 ├── .claude-plugin/
 │   └── plugin.json          # Plugin metadata (name, version, description, author)
 ├── commands/
-│   ├── plan.md              # /plan command definition
-│   ├── implement.md         # /implement command definition
-│   ├── implement-tests.md   # /implement-tests command definition (TDD)
-│   ├── execute.md           # /execute command definition
-│   ├── update-docs.md       # /update-docs command definition
-│   ├── review.md            # /review command definition (multi-agent code review)
-│   ├── release.md           # /release command definition
-│   ├── tag.md               # /tag command definition
 │   └── skip.md              # /skip command definition
+├── references/
+│   └── plan-tracking.md     # Shared plans.md and Commits table conventions
+├── skills/
+│   ├── plan/SKILL.md        # /plan
+│   ├── implement/SKILL.md   # /implement
+│   ├── implement-tests/SKILL.md  # /implement-tests (TDD)
+│   ├── execute/SKILL.md     # /execute (also model-invoked on @CLAUDE markers)
+│   ├── update-docs/SKILL.md # /update-docs (also model-invoked)
+│   ├── review/              # /review (multi-agent code review)
+│   │   ├── SKILL.md
+│   │   └── references/agents/*.md  # One prompt per review agent
+│   ├── cycle/SKILL.md       # /cycle (runs the skills above in order)
+│   ├── release/SKILL.md     # /release
+│   └── tag/SKILL.md         # /tag
 └── plans/                   # Implementation plans
     └── plans.md             # Plan tracking (one **IN PROGRESS** at a time)
 ```
 
 **Key architectural points:**
 
-1. **Command definitions are markdown files** - Each `.md` file in `commands/`
-   becomes a slash command. The filename becomes the command name (e.g.,
-   `plan.md` → `/plan`)
+1. **Skills are directories with a `SKILL.md`** - Each `skills/<name>/SKILL.md`
+   becomes the `/<name>` slash command. Its frontmatter holds `name`,
+   `description`, and optional `argument-hint`.
 
-2. **Commands are prompts** - The markdown content is the prompt given to Claude
-   Code when the command is invoked. Commands use `$ARGUMENTS` to access user
-   input.
+2. **Skills are user-only unless noted** - Skills with side effects (commits,
+   tags, plan state) set `disable-model-invocation: true`. Only `update-docs`
+   and `execute` may be invoked by Claude on its own, based on `description`.
 
-3. **Plugin metadata** - The `.claude-plugin/plugin.json` file defines the
+3. **Shared content lives in reference files** - Skills locate files with
+   `${CLAUDE_SKILL_DIR}`. `references/plan-tracking.md` holds conventions used
+   by several skills, and `/cycle` reads the other skills' `SKILL.md` files
+   rather than copying them. Keep one copy of each instruction.
+
+4. **Commands are for trivial prompts** - `commands/skip.md` stays a command
+   because it is a single line.
+
+5. **Plugin metadata** - The `.claude-plugin/plugin.json` file defines the
    plugin's identity and must include: name, version, description, author
    fields, and optional keywords.
 
@@ -64,7 +78,8 @@ patterns.
 
 ### Plan Tracking
 
-Plans are tracked in `plans/plans.md` using a markdown table with three columns:
+Plans are tracked in `plans/plans.md` using a markdown table with three columns
+(canonical format in `references/plan-tracking.md`):
 
 ```markdown
 | Plan | Status | Started At |
@@ -118,8 +133,9 @@ This allows precise, targeted modifications without full documentation rewrites.
 
 ### Code Review
 
-The `/review` command uses Claude Code's Task tool to spawn parallel review
-agents. Each agent focuses on one aspect of code quality:
+The `/review` skill spawns parallel review agents, one per file in
+`skills/review/references/agents/`. Each agent focuses on one aspect of code
+quality:
 
 1. Formatting, Architecture, Documentation, Bugs, Code Clarity, Comments.
 2. Results are appended to the **IN PROGRESS** plan file under `## Review (<date>)`.
