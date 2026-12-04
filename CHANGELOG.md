@@ -8,6 +8,8 @@
   also apply `/update-docs` and `/execute` on its own when they fit the task.
 - **Consistent `/cycle` and `/review`** - `/cycle` now follows the same steps
   as the individual commands, so improvements to one apply to both.
+- **Marketplace renamed to `cbrake`** - Install with
+  `/plugin install doc-driven-development@cbrake`.
 
 ## [1.1.2] - 2026-01-30
 

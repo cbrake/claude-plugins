@@ -25,7 +25,7 @@ cycle.
 2. Install the plugin:
 
 ```bash
-/plugin install doc-driven-development@tmpdir
+/plugin install doc-driven-development@cbrake
 ```
 
 ### 🛠️ Local Development
@@ -37,7 +37,7 @@ For local plugin development and testing, create a local marketplace:
 /plugin marketplace add /path/to/claude-plugins
 
 # Install from local marketplace
-/plugin install doc-driven-development@tmpdir
+/plugin install doc-driven-development@cbrake
 ```
 
 ## 🔄 Updating
@@ -45,7 +45,7 @@ For local plugin development and testing, create a local marketplace:
 To get the latest:
 
 ```bash
-/plugin marketplace update tmpdir
+/plugin marketplace update cbrake
 ```
 
 This appears to update all the plugins from this marketplace.

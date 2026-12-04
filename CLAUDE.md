@@ -151,7 +151,7 @@ To test plugins locally during development:
 
 ```json
 {
-	"name": "tmpdir",
+	"name": "cbrake",
 	"plugins": [
 		{
 			"source": "file:///scratch/claude/doc-driven-coding"
