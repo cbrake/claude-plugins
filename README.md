@@ -1,4 +1,4 @@
-# 🔌 TMPDIR Claude Code Plugins
+# Sustainable AI Development
 
 A collection of Claude Code plugins I use to enhance development workflows.
 
