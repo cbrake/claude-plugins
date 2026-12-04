@@ -19,7 +19,7 @@ cycle.
 1. Add this marketplace to Claude Code:
 
 ```bash
-/plugin marketplace add cbrake/claude-plugins
+/plugin marketplace add cbrake/skills
 ```
 
 2. Install the plugin:
@@ -34,7 +34,7 @@ For local plugin development and testing, create a local marketplace:
 
 ```bash
 # Add local marketplace
-/plugin marketplace add /path/to/claude-plugins
+/plugin marketplace add /path/to/skills
 
 # Install from local marketplace
 /plugin install doc-driven-development@cbrake
@@ -100,4 +100,4 @@ MIT
 - [@jsnapoli1](https://github.com/jsnapoli1)
 
 If you use this, please star the repo and
-[let us know](https://github.com/cbrake/claude-plugins/discussions).
+[let us know](https://github.com/cbrake/skills/discussions).

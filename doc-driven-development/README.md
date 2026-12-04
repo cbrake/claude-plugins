@@ -195,7 +195,7 @@ The typical doc-driven workflow:
 
 ## 🚀 Installation
 
-See the [main repository README](https://github.com/cbrake/claude-plugins) for
+See the [main repository README](https://github.com/cbrake/skills) for
 installation instructions.
 
 ## 📋 Requirements
